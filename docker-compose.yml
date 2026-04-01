@@ -1,0 +1,48 @@
+services:
+
+  # ── MySQL database ─────────────────────────────────────────────────────────
+  db:
+    image: mysql:8.4
+    container_name: shopvault_db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass_shopvault
+      MYSQL_DATABASE:      shopvault
+      MYSQL_USER:          shopvault_user
+      MYSQL_PASSWORD:      shopvault_pass
+    volumes:
+      # Persistent storage — data survives container restarts
+      - db_data:/var/lib/mysql
+      # Initialisation SQL runs automatically on first start
+      - ./mysql-init:/docker-entrypoint-initdb.d:ro
+    ports:
+      - "3306:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "shopvault_user", "-pshopvault_pass"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  # ── Web application ────────────────────────────────────────────────────────
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: shopvault_web
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      MYSQL_HOST:     db
+      MYSQL_USER:     shopvault_user
+      MYSQL_PASSWORD: shopvault_pass
+      MYSQL_DB:       shopvault
+      SECRET_KEY:     change-me-in-production-use-a-long-random-string
+    ports:
+      - "5000:5000"
+
+volumes:
+  db_data:
+    driver: local

@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block title %}Create Account — ShopVault{% endblock %}
+
+{% block content %}
+<div class="auth-wrap">
+  <!-- Left decorative panel -->
+  <div class="auth-panel">
+    <div class="auth-panel-deco"></div>
+    <h1 class="auth-panel-heading">
+      Discover.<br><em>Search.</em><br>Find.
+    </h1>
+    <p class="auth-panel-sub">
+      Join ShopVault and get instant access to our entire product
+      catalogue — powerful search, zero friction.
+    </p>
+  </div>
+
+  <!-- Right form panel -->
+  <div class="auth-form-wrap">
+    <div class="auth-form-box">
+      <h2 class="auth-form-title">Create account</h2>
+      <p class="auth-form-sub">
+        Already have one?
+        <a href="{{ url_for('login') }}">Sign in &rarr;</a>
+      </p>
+
+      {% if error %}
+        <div class="alert alert-error">{{ error }}</div>
+      {% endif %}
+
+      <form method="POST" action="{{ url_for('signup') }}">
+        <div class="field">
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username" placeholder="johndoe" required autofocus>
+        </div>
+        <div class="field">
+          <label for="email">Email address</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required>
+        </div>
+        <div class="field">
+          <label for="password">Password <span style="font-weight:400;text-transform:none;letter-spacing:0">(min 6 chars)</span></label>
+          <input type="password" id="password" name="password" placeholder="••••••••" required minlength="6">
+        </div>
+        <button type="submit" class="btn-primary">Create account</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

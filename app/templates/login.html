@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block title %}Sign In — ShopVault{% endblock %}
+
+{% block content %}
+<div class="auth-wrap">
+  <!-- Left decorative panel -->
+  <div class="auth-panel">
+    <div class="auth-panel-deco"></div>
+    <h1 class="auth-panel-heading">
+      Your products,<br><em>always</em><br>within reach.
+    </h1>
+    <p class="auth-panel-sub">
+      ShopVault gives you a fast, intuitive way to find exactly
+      what you're looking for — all in one place.
+    </p>
+  </div>
+
+  <!-- Right form panel -->
+  <div class="auth-form-wrap">
+    <div class="auth-form-box">
+      <h2 class="auth-form-title">Welcome back</h2>
+      <p class="auth-form-sub">
+        No account yet?
+        <a href="{{ url_for('signup') }}">Create one &rarr;</a>
+      </p>
+
+      {% if registered %}
+        <div class="alert alert-success">Account created! You can sign in now.</div>
+      {% endif %}
+
+      {% if error %}
+        <div class="alert alert-error">{{ error }}</div>
+      {% endif %}
+
+      <form method="POST" action="{{ url_for('login') }}">
+        <div class="field">
+          <label for="email">Email address</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required autofocus>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn-primary">Sign in</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
